@@ -9134,9 +9134,10 @@ class Component extends DCLogic {
       togglePeriod: () => { if (!grade) return; this.setState({ openF: openF === "period" ? null : "period" }); },
       toggleCycle: () => { if (!period) return; this.setState({ openF: openF === "cycle" ? null : "cycle" }); },
       // Review Performance is not published for Milestone 2 reports.
-      hasReview: report.milestone !== 2,
-      isPrepare: tab === "prepare" || report.milestone === 2,
-      isReview: tab === "review" && report.milestone !== 2,
+      // Review Performance is hidden for Milestone 2 and for Milestones 3-8.
+      hasReview: report.milestone !== 2 && Number(report.milestone) <= 2,
+      isPrepare: tab === "prepare" || report.milestone === 2 || Number(report.milestone) > 2,
+      isReview: tab === "review" && report.milestone !== 2 && Number(report.milestone) <= 2,
       prepTabColor: tab === "prepare" ? "rgb(34,126,167)" : "rgb(0,0,0)",
       revTabColor: tab === "review" ? "rgb(34,126,167)" : "rgb(0,0,0)",
       prepTabWeight: tab === "prepare" ? 700 : 400,
@@ -9149,7 +9150,8 @@ class Component extends DCLogic {
       resDoc: resDoc,
       openResources: () => this.setState({ modal: "resources" }),
       stopLink: (e) => { if (e && e.preventDefault) e.preventDefault(); },
-      showMisconceptions: true,
+      // Hidden when there is no question data to draw misconceptions from.
+      showMisconceptions: misconceptions.length > 0,
       showTooltipPrep: this.state.tooltip && !modal && tab === "prepare",
       showTooltipRev: this.state.tooltip && !modal && tab === "review",
       goPrepare: () => this.setState({ tab: "prepare", tooltip: true }),
