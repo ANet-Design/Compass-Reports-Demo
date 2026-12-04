@@ -31,13 +31,13 @@
       <div style="display:flex; flex-direction:row; gap:24px; align-items:center;">
         <img src="assets/myanet-logo.png" alt="myANet" style="width:140px; height:49px; object-fit:contain; flex-shrink:0;">
         <span style="font-weight:700; font-size:36px; line-height:28px; color:rgb(53,59,71); white-space:nowrap;">ANet Demo School</span>
-        <div style="position:relative; width:130px; z-index:30;">
+        <div style="position:relative; width:160px; z-index:30;">
           <div role="button" tabindex="0" aria-label="Curriculum" aria-haspopup="listbox" onClick="{{ toggleCurriculum }}" style="height:37px; border:1px solid rgb(213,217,226); border-radius:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 10px; font-size:16px; cursor:pointer; background:rgb(255,255,255); transition:border-color 0.15s;" style-hover="border-color:rgb(34,126,167);">
             <span style="color:rgb(53,59,71); white-space:nowrap;">{{ curriculumPick }}</span>
             <span style="width:11px; height:11px; flex-shrink:0; color:rgb(109,109,109); display:inline-flex;"><svg viewBox="0 0 14 14" width="100%" height="100%" aria-hidden="true"><path d="M 1.28 0.22 C 0.987 -0.073 0.513 -0.073 0.22 0.22 C -0.073 0.513 -0.073 0.987 0.22 1.28 L 5.22 6.28 C 5.513 6.573 5.987 6.573 6.28 6.28 L 11.28 1.28 C 11.573 0.987 11.573 0.513 11.28 0.22 C 10.987 -0.073 10.513 -0.073 10.22 0.22 L 5.75 4.689 L 1.28 0.22 Z" fill="currentColor" transform="matrix(1 0 0 1 1.25 3.75)"></path></svg></span>
           </div>
           <sc-if value="{{ curriculumOpen }}" hint-placeholder-val="{{ false }}">
-            <div role="listbox" aria-label="Curriculum" style="position:absolute; top:41px; left:0; width:150px; background:rgb(255,255,255); border:1px solid rgb(213,217,226); border-radius:6px; box-shadow:0 6px 16px rgba(0,0,0,0.14); z-index:40; padding:4px 0;">
+            <div role="listbox" aria-label="Curriculum" style="position:absolute; top:41px; left:0; width:160px; background:rgb(255,255,255); border:1px solid rgb(213,217,226); border-radius:6px; box-shadow:0 6px 16px rgba(0,0,0,0.14); z-index:40; padding:4px 0;">
               <sc-for list="{{ curriculumOptions }}" as="o" hint-placeholder-count="2">
                 <div role="option" onClick="{{ o.onClick }}" style="padding:8px 12px; font-size:16px; color:rgb(53,59,71); cursor:pointer;" style-hover="background:rgb(246,247,249);">{{ o.label }}</div>
               </sc-for>
@@ -476,7 +476,7 @@ function radio(active) {
 // Curriculum shown across the Compass reports (ESQ or IM360). Chosen in the top
 // nav and remembered in this browser so every report opens on the same one.
 const CURRICULUM_KEY = "anetCompassCurriculum";
-function readCurriculum() { try { return window.localStorage.getItem(CURRICULUM_KEY) === "IM360" ? "IM360" : "ESQ"; } catch (e) { return "ESQ"; } }
+function readCurriculum() { try { const v = window.localStorage.getItem(CURRICULUM_KEY); if (v === "enVision Math") return "enVision"; return v === "IM360" || v === "enVision" || v === "Reveal" ? v : "ESQ"; } catch (e) { return "ESQ"; } }
 function saveCurriculum(v) { try { window.localStorage.setItem(CURRICULUM_KEY, v); } catch (e) {} }
 
 class Component extends DCLogic {
@@ -586,7 +586,7 @@ class Component extends DCLogic {
       curriculumPick: this.state.curriculumPick,
       curriculumOpen: !!this.state.curriculumOpen,
       toggleCurriculum: () => this.setState({ curriculumOpen: !this.state.curriculumOpen }),
-      curriculumOptions: ["ESQ", "IM360"].map((v) => ({ label: v, onClick: () => {
+      curriculumOptions: ["ESQ", "IM360", "enVision", "Reveal"].map((v) => ({ label: v, onClick: () => {
         saveCurriculum(v);
         clearTimeout(this._viewTimer);
         this.setState({ curriculumPick: v, curriculumOpen: false, loading: true });
